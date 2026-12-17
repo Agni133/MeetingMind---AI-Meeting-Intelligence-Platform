@@ -13,7 +13,8 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@clerk/clerk-sdk-node": "^4.12.12",
+    "@clerk/clerk-sdk-node": "^5.1.6",
+    "@clerk/express": "^2.1.97",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "cors": "^2.8.6",
@@ -26,7 +27,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@types/pg": "^8.23.1",
-    "prisma": "^7.10.1",
+    "prisma": "^6.12.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
