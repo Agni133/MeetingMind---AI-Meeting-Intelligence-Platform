@@ -22,7 +22,7 @@ This project focuses on **clean UI design, modern dashboard layout, and user exp
 - Vite
 - Tailwind CSS
 - Framer Motion
-- Tanstack query 
+ 
 
 Backend 
 - Prisma Postgresql
