@@ -23,7 +23,6 @@ export const prisma = globalForPrisma ?? new PrismaClient({
 
 });
 
-
 if (process.env.Node_ENV !== "production") {
 
     globalForPrisma.prisma = prisma;
