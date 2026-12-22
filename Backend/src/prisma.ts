@@ -13,19 +13,20 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 
 // globally declaring the prisma client so not need to create any new instance every time 
-const globalForPrisma: any = globalThis as unknown as {
+const globalForPrisma = globalThis as unknown as {
     prisma: PrismaClient | undefined;
 };
 
-export const prisma = globalForPrisma ?? new PrismaClient({
+export const prisma = globalForPrisma.prisma ?? new PrismaClient({
     adapter,
-    log: process.env.Node_ENV == "development" ? ["error", "warn"] : ["error"],
+    log: process.env.NODE_ENV == "development" ? ["error", "warn"] : ["error"],
 
 });
 
-if (process.env.Node_ENV !== "production") {
+if (process.env.NODE_ENV !== "production") {
 
     globalForPrisma.prisma = prisma;
+}
 
 }
 
