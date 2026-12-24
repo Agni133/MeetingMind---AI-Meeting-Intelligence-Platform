@@ -3,7 +3,7 @@ import "dotenv/config";
 
 import cors from "cors";
 import { clerkMiddleware, getAuth } from "@clerk/express";
-
+import meetingRouter from './routes/meetings.js';
 
 const app = express();
 
@@ -12,7 +12,7 @@ app.use(clerkMiddleware());
 
 app.use(express.json());
 
-
+app.use("api/meetings", meetingRouter);
 app.get('/health', (req, res) =>
 
     res.status(200).json('ok')
