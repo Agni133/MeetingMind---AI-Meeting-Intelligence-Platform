@@ -10,19 +10,34 @@ router.use(requireClerkAuth);
 
 router.get("/", async (req: Request, res: Response, next: NextFunction) => {
 
-    try {
+  try {
 
-        const { userId } = getAuthContext(req);
+    const { userId } = getAuthContext(req);
 
+    const meeting = await prisma.meeting.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      include: {
+        insight: true,
+        _count: {
+          select: { actionItems: true, transcriptSegments: true },
 
+        },
 
+      },
 
+    });
 
-    } catch (error) {
+    res.status(200).json({
+      success: true,
+      data: meeting
+    })
 
-        next(error);
+  } catch (error) {
 
-    }
+    next(error);
+
+  }
 
 });
 
