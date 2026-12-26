@@ -12,7 +12,7 @@ app.use(clerkMiddleware());
 
 app.use(express.json());
 
-app.use("api/meetings", meetingRouter);
+app.use("/api/meetings", meetingRouter);
 app.get('/health', (req, res) =>
 
     res.status(200).json('ok')
